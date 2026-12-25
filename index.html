@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!--
+  Only needed if Enable Banking won't accept budgetapp://auth-callback as a redirect URL.
+  Put this file on free static hosting (e.g. GitHub Pages), register its https:// address
+  as the redirect URL instead, and enter the same address in the app's Settings.
+  It just forwards the bank's ?code=...&state=... to the app.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Back to Budget</title>
+  <script>
+    location.replace("budgetapp://auth-callback" + location.search);
+  </script>
+</head>
+<body style="font-family: sans-serif; padding: 2rem;">
+  <p>Returning to the Budget app…</p>
+  <p><a id="open" href="budgetapp://auth-callback">Tap here if nothing happens</a></p>
+  <script>
+    document.getElementById("open").href = "budgetapp://auth-callback" + location.search;
+  </script>
+</body>
+</html>
